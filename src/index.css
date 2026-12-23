@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ivory: #f3eae1;
+  --color-ivory-deep: #ebe0d4;
+  --color-burgundy: #2a1114;
+  --color-burgundy-soft: #38181c;
+  --color-burgundy-deep: #1d0b0d;
+  --color-ink: #36171a;
+  --color-ink-muted: #674741;
+  --color-champagne: #c8a695;
+  --color-champagne-soft: #d9bfb1;
+  --color-bronze: #997060;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle luxury paper & dark velvet depth textures without external files */
+.bg-ivory-paper {
+  background-color: #f3eae1;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(255, 250, 244, 0.72), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 90% 85%, rgba(200, 166, 149, 0.14), transparent 70%);
+}
+
+.bg-burgundy-velvet {
+  background-color: #2a1114;
+  background-image:
+    radial-gradient(ellipse 75% 60% at 20% 20%, rgba(92, 34, 40, 0.42), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 85% 80%, rgba(64, 21, 26, 0.48), transparent 70%),
+    linear-gradient(180deg, #271013 0%, #2d1216 50%, #220d10 100%);
+}
+
+/* Editorial diamond rule */
+.hairline-light {
+  background: linear-gradient(90deg, transparent, rgba(153, 112, 96, 0.55), transparent);
+}
+
+.hairline-dark {
+  background: linear-gradient(90deg, transparent, rgba(217, 191, 177, 0.45), transparent);
+}
+
+/* ============================================================
+   EDITORIAL MOTION SYSTEM (compositor-only: transform & opacity)
+   ============================================================ */
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroArchReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-2deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2.5deg) translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes subtleLineDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-up {
+  opacity: 0;
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-arch {
+  opacity: 0;
+  animation: heroArchReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gentle-sway {
+  transform-origin: bottom left;
+  animation: gentleSway 7s ease-in-out infinite;
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 4.2s ease-in-out infinite;
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 0.22s ease-out forwards;
+}
+
+.animate-modal-panel {
+  animation: modalPanelIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Seamless editorial marquee ribbon */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Scroll reveal helper */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle glossy champagne sweep on project cards */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(244, 236, 228, 0.14) 50%,
+    transparent 65%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.group:hover .card-sheen::after,
+.group:focus-visible .card-sheen::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+/* Center-expanding hairline underline for toolkit skills */
+.toolkit-underline {
+  position: relative;
+}
+
+.toolkit-underline::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -6px;
+  height: 1px;
+  background-color: rgba(153, 112, 96, 0.65);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toolkit-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-up,
+  .animate-hero-arch,
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .marquee-track,
+  .animate-gentle-sway,
+  .animate-star-twinkle {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean resume print mode */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-resume {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
